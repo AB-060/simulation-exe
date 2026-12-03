@@ -7,29 +7,29 @@ une réalité simulée et défaillante.
 
 ## Nombre d'incohérences : 6
 
-### 1. Horloge à 25h42 (Scène : Bureau)
-- Emplacement : horloge murale, coin supérieur droit
-- Intention : premier indice volontairement visible, amorce l'enquête par un détail numérique facile à vérifier
+### 1. Détecteur de fumée (Scène : Bureau)
+- Emplacement : plafond, à droite du couloir
+- Intention : premier indice visuel assez repérable pour amorcer l'enquête
 
-### 2. Écran en boucle infinie (Scène : Bureau)
-- Emplacement : écran d'ordinateur au centre de la pièce
-- Intention : incohérence narrative plus discrète, nécessite observation prolongée
+### 2. Ombre inversée des lampes (Scène : Bureau)
+- Emplacement : lampes suspendues au centre du couloir
+- Intention : incohérence physique discrète, demande d'observer la direction de la lumière
 
-### 3. Ombre sans source (Scène : Bureau)
-- Emplacement : sol, à droite de la pièce
-- Intention : incohérence visuelle quasi invisible au premier regard, renforce l'idée d'une présence fantôme dans la simulation
+### 3. Bol figé dans le temps (Scène : Bureau)
+- Emplacement : étagère basse, à gauche
+- Intention : incohérence narrative suggérant un gel local du temps dans la simulation
 
-### 4. Pigeon immobile (Scène : Rue)
-- Emplacement : trottoir, côté gauche
-- Intention : incohérence comportementale, facile à manquer si le joueur ne s'attarde pas
+### 4. Immeuble fantôme (Scène : Rue)
+- Emplacement : au centre de la skyline, immeuble blanc
+- Intention : incohérence géographique/administrative, nécessite une recherche mentale
 
-### 5. Fenêtre au ciel incohérent (Scène : Rue)
-- Emplacement : façade d'immeuble, en haut à gauche
-- Intention : contradiction météorologique discrète, demande de comparer l'ambiance générale de la scène
+### 5. Logo instable (Scène : Rue)
+- Emplacement : façade de la tour Allianz, à droite
+- Intention : glitch visuel suggérant une texture générée dynamiquement et imparfaite
 
-### 6. Reflet en retard dans le miroir (Scène : Appartement)
-- Emplacement : miroir mural
-- Intention : anomalie la plus subtile, seule une observation très attentive du timing permet de la repérer
+### 6. Lampe et tiroir figés (Scène : Appartement)
+- Emplacement : table de chevet
+- Intention : objets qui ne réagissent jamais aux interactions, renforçant l'idée d'un décor de simulation non interactif
 
 ## Easter egg
 Un clic répété (5 fois) sur le titre de la scène déclenche un message
