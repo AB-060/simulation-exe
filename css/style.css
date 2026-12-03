@@ -1,0 +1,62 @@
+body {
+  margin: 0;
+  font-family: 'Courier New', monospace;
+  background: #0a0a0a;
+  color: #eee;
+}
+
+.hidden { display: none !important; }
+
+#boot-screen, #end-screen {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+#boot-screen button, .hud button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #0f0;
+  border: none;
+  cursor: pointer;
+  font-family: 'Courier New', monospace;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  height: 80vh;
+  background-size: cover;
+  background-position: center;
+}
+
+.hotspot {
+  position: absolute;
+  cursor: pointer;
+  /* border: 1px dashed red; */
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background: #111;
+  border-bottom: 1px solid #333;
+}
+
+#message-box {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #111;
+  border: 1px solid #0f0;
+  color: #0f0;
+  padding: 15px 25px;
+  max-width: 80%;
+  text-align: center;
+}
