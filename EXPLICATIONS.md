@@ -35,3 +35,11 @@ une réalité simulée et défaillante.
 Un clic répété (5 fois) sur le titre de la scène déclenche un message
 "ERREUR_SIMULATION" façon terminal, confirmant explicitement au joueur
 la nature de l'univers qu'il vient d'explorer.
+
+## Fonctionnalités de jeu
+- Chronomètre affichant le temps écoulé depuis le début de la partie
+- Bouton "INDICE" donnant une zone approximative (gauche/droite, haut/bas) sans révéler l'anomalie elle-même
+- Barre de progression visuelle indiquant l'avancement global
+- Sauvegarde automatique de la progression (localStorage)
+- Bouton "Recommencer" sur l'écran de fin
+- Design pixel art rétro (police Press Start 2P, bordures pixelisées, palette néon)
