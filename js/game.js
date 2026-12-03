@@ -54,6 +54,7 @@ function handleClick(hotspot) {
       cluesFound.push(hotspot.id);
       saveProgress();
       showMessage("✅ ANOMALIE DÉTECTÉE : " + hotspot.message);
+      playBlip(880, 0.12);
       updateCounter();
       checkEnd();
     } else {
@@ -61,6 +62,7 @@ function handleClick(hotspot) {
     }
   } else {
     showMessage(hotspot.message);
+    playBlip(220, 0.06);
   }
 }
 
@@ -203,4 +205,23 @@ function saveBestScore(elapsedSeconds, hints) {
 function getBestScore() {
   const current = localStorage.getItem("simulationExe_bestScore");
   return current ? JSON.parse(current) : null;
+}
+
+// Ambiance sonore légère générée en Web Audio (pas de fichier externe)
+let audioCtx = null;
+
+function playBlip(freq = 440, duration = 0.08) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "square";
+    osc.frequency.value = freq;
+    gain.gain.value = 0.04;
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) { /* audio non disponible, on ignore silencieusement */ }
 }
