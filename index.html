@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>SIMULATION.exe</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="boot-screen">
+    <h1>SIMULATION.exe</h1>
+    <p>Chargement de la réalité en cours...</p>
+    <button id="start-btn">Démarrer</button>
+  </div>
+
+  <div id="game-container" class="hidden">
+    <header class="hud">
+      <span id="scene-title">Scène 1</span>
+      <span id="clue-counter">Indices : 0 / 0</span>
+      <button id="next-btn">Scène suivante</button>
+    </header>
+
+    <div id="scene" class="scene"></div>
+
+    <div id="message-box" class="hidden"></div>
+  </div>
+
+  <div id="end-screen" class="hidden">
+    <h1>SIMULATION DÉSTABILISÉE</h1>
+    <p>Vous avez percé les failles de la matrice.</p>
+  </div>
+
+  <script src="js/scenes.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
