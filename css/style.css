@@ -94,3 +94,9 @@ body::before {
 .scene.fade-out {
   opacity: 0;
 }
+
+/* Léger indice visuel au survol, sans révéler la nature de l'élément */
+.hotspot:hover {
+  outline: 1px solid rgba(0, 255, 0, 0.15);
+  cursor: help;
+}
