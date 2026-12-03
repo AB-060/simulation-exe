@@ -1,38 +1,47 @@
 let currentSceneIndex = 0;
 let cluesFound = [];
+let startTime = null;
+let timerInterval = null;
+let hintsUsed = 0;
 
 const sceneEl = document.getElementById("scene");
 const sceneTitleEl = document.getElementById("scene-title");
 const clueCounterEl = document.getElementById("clue-counter");
 const messageBox = document.getElementById("message-box");
+const timerEl = document.getElementById("timer");
+const progressBar = document.getElementById("progress-bar");
 
 loadProgress();
+
 document.getElementById("start-btn").addEventListener("click", () => {
   document.getElementById("boot-screen").classList.add("hidden");
   document.getElementById("game-container").classList.remove("hidden");
+  startTime = Date.now();
+  timerInterval = setInterval(updateTimer, 1000);
   loadScene(currentSceneIndex);
 });
 
 document.getElementById("next-btn").addEventListener("click", nextScene);
+document.getElementById("hint-btn").addEventListener("click", giveHint);
 
 function loadScene(index) {
   sceneEl.classList.add("fade-out");
   setTimeout(() => {
     const scene = scenes[index];
     sceneEl.innerHTML = "";
-  sceneEl.style.backgroundImage = `url(${scene.background})`;
-  sceneTitleEl.textContent = scene.title;
+    sceneEl.style.backgroundImage = `url(${scene.background})`;
+    sceneTitleEl.textContent = scene.title;
 
-  scene.hotspots.forEach(hs => {
-    const div = document.createElement("div");
-    div.className = "hotspot";
-    div.style.left = hs.x + "%";
-    div.style.top = hs.y + "%";
-    div.style.width = hs.width + "%";
-    div.style.height = hs.height + "%";
-    div.addEventListener("click", () => handleClick(hs));
-    sceneEl.appendChild(div);
-  });
+    scene.hotspots.forEach(hs => {
+      const div = document.createElement("div");
+      div.className = "hotspot";
+      div.style.left = hs.x + "%";
+      div.style.top = hs.y + "%";
+      div.style.width = hs.width + "%";
+      div.style.height = hs.height + "%";
+      div.addEventListener("click", () => handleClick(hs));
+      sceneEl.appendChild(div);
+    });
 
     updateCounter();
     sceneEl.classList.remove("fade-out");
@@ -55,6 +64,20 @@ function handleClick(hotspot) {
   }
 }
 
+function giveHint() {
+  const scene = scenes[currentSceneIndex];
+  const remaining = scene.hotspots.filter(h => h.isClue && !cluesFound.includes(h.id));
+  if (remaining.length === 0) {
+    showMessage("Toutes les anomalies de cette scène sont déjà trouvées.");
+    return;
+  }
+  hintsUsed++;
+  const target = remaining[0];
+  const zone = target.x < 50 ? "gauche" : "droite";
+  const hauteur = target.y < 40 ? "haut" : target.y < 70 ? "milieu" : "bas";
+  showMessage(`💡 INDICE : regardez du côté ${zone}, en ${hauteur} de l'écran.`);
+}
+
 function showMessage(text) {
   messageBox.textContent = text;
   messageBox.classList.remove("hidden");
@@ -64,14 +87,29 @@ function showMessage(text) {
 function updateCounter() {
   const totalClues = scenes.flatMap(s => s.hotspots).filter(h => h.isClue).length;
   clueCounterEl.textContent = `Indices : ${cluesFound.length} / ${totalClues}`;
+  progressBar.style.width = `${(cluesFound.length / totalClues) * 100}%`;
+}
+
+function updateTimer() {
+  if (!startTime) return;
+  const elapsed = Math.floor((Date.now() - startTime) / 1000);
+  const min = String(Math.floor(elapsed / 60)).padStart(2, "0");
+  const sec = String(elapsed % 60).padStart(2, "0");
+  timerEl.textContent = `⏱ ${min}:${sec}`;
 }
 
 function checkEnd() {
   const totalClues = scenes.flatMap(s => s.hotspots).filter(h => h.isClue).length;
   if (cluesFound.length === totalClues) {
+    clearInterval(timerInterval);
+    const elapsed = Math.floor((Date.now() - startTime) / 1000);
+    const min = String(Math.floor(elapsed / 60)).padStart(2, "0");
+    const sec = String(elapsed % 60).padStart(2, "0");
     setTimeout(() => {
       document.getElementById("game-container").classList.add("hidden");
       document.getElementById("end-screen").classList.remove("hidden");
+      document.getElementById("final-time").textContent =
+        `Simulation déstabilisée en ${min}:${sec}, avec ${hintsUsed} indice(s) utilisé(s).`;
     }, 1500);
   }
 }
@@ -102,11 +140,14 @@ sceneTitleEl.addEventListener("click", () => {
     glitch.style.width = "100%";
     glitch.style.height = "100%";
     glitch.style.background = "#000";
-    glitch.style.color = "#0f0";
-    glitch.style.fontFamily = "monospace";
+    glitch.style.color = "#39ff14";
+    glitch.style.fontFamily = "'Press Start 2P', monospace";
+    glitch.style.fontSize = "0.8rem";
     glitch.style.display = "flex";
     glitch.style.alignItems = "center";
     glitch.style.justifyContent = "center";
+    glitch.style.textAlign = "center";
+    glitch.style.padding = "20px";
     glitch.style.zIndex = "9999";
     glitch.textContent = "ERREUR_SIMULATION_0x4A... recalibrage en cours";
     document.body.appendChild(glitch);
