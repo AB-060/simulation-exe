@@ -284,3 +284,23 @@ resetBtn.addEventListener("click", () => {
 
 // Afficher l'état de la sauvegarde dès le chargement de la page
 updateSaveStatus();
+
+// Bouton de reset discret pendant la partie (même logique à double confirmation)
+const ingameResetBtn = document.getElementById("ingame-reset-btn");
+let ingameResetPending = false;
+if (ingameResetBtn) {
+  ingameResetBtn.addEventListener("click", () => {
+    if (!ingameResetPending) {
+      ingameResetPending = true;
+      ingameResetBtn.textContent = "?";
+      showMessage("Cliquez à nouveau pour confirmer le redémarrage.");
+      setTimeout(() => {
+        ingameResetPending = false;
+        ingameResetBtn.textContent = "↺";
+      }, 3000);
+    } else {
+      localStorage.clear();
+      location.reload();
+    }
+  });
+}
