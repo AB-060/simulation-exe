@@ -10,7 +10,7 @@ const scenes = [
         message: "Les lampes suspendues projettent leur ombre dans la direction opposée à leur propre lumière." },
       { id: "etagere", x: 22, y: 68, width: 12, height: 15, isClue: false,
         message: "Une étagère avec quelques livres et un bol de fruits. Rien d'anormal ici." },
-      { id: "bol", x: 23, y: 58, width: 8, height: 6, isClue: true,
+      { id: "bol", x: 23, y: 58, width: 8, height: 6, isClue: false,
         message: "Ce bol de fruits est exactement à la même place et dans la même orientation que lorsque vous êtes entré, à la seconde près." }
     ]
   },
