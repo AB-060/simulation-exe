@@ -110,6 +110,14 @@ function checkEnd() {
       document.getElementById("end-screen").classList.remove("hidden");
       document.getElementById("final-time").textContent =
         `Simulation déstabilisée en ${min}:${sec}, avec ${hintsUsed} indice(s) utilisé(s).`;
+
+      const best = saveBestScore(elapsed, hintsUsed);
+      const bestMin = String(Math.floor(best.time / 60)).padStart(2, "0");
+      const bestSec = String(best.time % 60).padStart(2, "0");
+      const bestEl = document.getElementById("best-score");
+      if (bestEl) {
+        bestEl.textContent = `🏆 Meilleur score : ${bestMin}:${bestSec} — ${best.hints} indice(s)`;
+      }
     }, 1500);
   }
 }
