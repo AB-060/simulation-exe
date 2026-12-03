@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SIMULATION.exe</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,17 +11,22 @@
 </head>
 <body>
   <div id="boot-screen">
-    <h1>SIMULATION.exe</h1>
+    <h1>SIMULATION<br>.exe</h1>
     <p>Chargement de la réalité en cours...</p>
-    <button id="start-btn">Démarrer</button>
+    <button id="start-btn" class="pixel-btn">DÉMARRER</button>
   </div>
 
   <div id="game-container" class="hidden">
     <header class="hud">
       <span id="scene-title">Scène 1</span>
+      <span id="timer">⏱ 00:00</span>
       <span id="clue-counter">Indices : 0 / 0</span>
-      <button id="next-btn">Scène suivante</button>
+      <button id="hint-btn" class="pixel-btn">INDICE</button>
+      <button id="next-btn" class="pixel-btn">SUIVANT</button>
     </header>
+    <div id="progress-bar-container">
+      <div id="progress-bar"></div>
+    </div>
 
     <div id="scene" class="scene"></div>
 
@@ -28,9 +34,9 @@
   </div>
 
   <div id="end-screen" class="hidden">
-    <h1>SIMULATION DÉSTABILISÉE</h1>
-    <p>Vous avez percé les failles de la matrice.</p>
-    <button id="restart-btn">Recommencer</button>
+    <h1>SIMULATION<br>DÉSTABILISÉE</h1>
+    <p id="final-time">Vous avez percé les failles de la matrice.</p>
+    <button id="restart-btn" class="pixel-btn">RECOMMENCER</button>
   </div>
 
   <script src="js/scenes.js"></script>
