@@ -127,3 +127,9 @@ function loadProgress() {
   if (savedClues) cluesFound = JSON.parse(savedClues);
   if (savedScene) currentSceneIndex = parseInt(savedScene, 10);
 }
+
+// Recommencer une partie
+document.getElementById("restart-btn")?.addEventListener("click", () => {
+  localStorage.clear();
+  location.reload();
+});
