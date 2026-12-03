@@ -86,3 +86,11 @@ body::before {
 .scene {
   animation: flicker-screen 8s infinite;
 }
+
+/* Transition fondu entre scènes */
+.scene {
+  transition: opacity 0.4s ease;
+}
+.scene.fade-out {
+  opacity: 0;
+}
