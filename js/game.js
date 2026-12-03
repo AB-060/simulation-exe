@@ -238,3 +238,49 @@ function checkImageLoad(src) {
   };
   img.src = src;
 }
+
+// Bouton de réinitialisation sur l'écran d'accueil (sans F12)
+const resetBtn = document.getElementById("reset-btn");
+const saveStatusEl = document.getElementById("save-status");
+
+function updateSaveStatus() {
+  const hasSave = localStorage.getItem("simulationExe_cluesFound");
+  const best = getBestScore();
+  if (hasSave) {
+    const parsed = JSON.parse(hasSave);
+    saveStatusEl.textContent = `💾 Partie en cours : ${parsed.length} indice(s) déjà trouvé(s)`;
+  } else {
+    saveStatusEl.textContent = "💾 Aucune partie sauvegardée";
+  }
+  if (best) {
+    const bm = String(Math.floor(best.time / 60)).padStart(2, "0");
+    const bs = String(best.time % 60).padStart(2, "0");
+    saveStatusEl.textContent += ` — 🏆 Meilleur : ${bm}:${bs}`;
+  }
+}
+
+let resetConfirmPending = false;
+resetBtn.addEventListener("click", () => {
+  if (!resetConfirmPending) {
+    resetConfirmPending = true;
+    resetBtn.textContent = "CONFIRMER LA RÉINITIALISATION ?";
+    resetBtn.style.background = "#ff2975";
+    setTimeout(() => {
+      resetConfirmPending = false;
+      resetBtn.textContent = "RÉINITIALISER LA PROGRESSION";
+      resetBtn.style.background = "#333";
+    }, 3000);
+  } else {
+    localStorage.clear();
+    currentSceneIndex = 0;
+    cluesFound = [];
+    resetBtn.textContent = "RÉINITIALISER LA PROGRESSION";
+    resetBtn.style.background = "#333";
+    resetConfirmPending = false;
+    updateSaveStatus();
+    showMessage("Progression réinitialisée.");
+  }
+});
+
+// Afficher l'état de la sauvegarde dès le chargement de la page
+updateSaveStatus();
