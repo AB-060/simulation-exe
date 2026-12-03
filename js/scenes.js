@@ -4,14 +4,14 @@ const scenes = [
     title: "Le Bureau",
     background: "img/bureau.jpg",
     hotspots: [
-      { id: "horloge", x: 72, y: 8, width: 10, height: 12, isClue: true,
-        message: "L'horloge indique 25h42. Une heure qui ne devrait pas exister." },
-      { id: "plante", x: 15, y: 65, width: 10, height: 15, isClue: false,
-        message: "Une plante verte, banale. Rien d'anormal ici." },
-      { id: "ecran", x: 42, y: 35, width: 16, height: 16, isClue: true,
-        message: "L'écran affiche le même mot en boucle, sans jamais se répéter dans le même ordre." },
-      { id: "ombre", x: 85, y: 70, width: 10, height: 20, isClue: true,
-        message: "Une ombre humaine se projette au sol, mais personne ne se trouve à proximité pour la projeter." }
+      { id: "detecteur", x: 70, y: 10, width: 10, height: 10, isClue: true,
+        message: "Ce détecteur de fumée au plafond clignote d'une couleur qui n'existe dans aucun modèle commercialisé." },
+      { id: "lampes", x: 45, y: 25, width: 16, height: 18, isClue: true,
+        message: "Les lampes suspendues projettent leur ombre dans la direction opposée à leur propre lumière." },
+      { id: "etagere", x: 22, y: 68, width: 12, height: 15, isClue: false,
+        message: "Une étagère avec quelques livres et un bol de fruits. Rien d'anormal ici." },
+      { id: "bol", x: 23, y: 58, width: 8, height: 6, isClue: true,
+        message: "Ce bol de fruits est exactement à la même place et dans la même orientation que lorsque vous êtes entré, à la seconde près." }
     ]
   },
   {
@@ -19,12 +19,12 @@ const scenes = [
     title: "La Rue",
     background: "img/rue.jpg",
     hotspots: [
-      { id: "pigeon", x: 25, y: 55, width: 10, height: 10, isClue: true,
-        message: "Ce pigeon n'a pas bougé depuis votre arrivée. Il ne bougera jamais." },
-      { id: "pancarte", x: 60, y: 20, width: 12, height: 12, isClue: false,
-        message: "Une pancarte publicitaire banale." },
-      { id: "fenetre", x: 10, y: 15, width: 12, height: 18, isClue: true,
-        message: "Cette fenêtre reflète un ciel bleu, alors qu'il pleut à cet instant précis." }
+      { id: "immeuble_blanc", x: 32, y: 62, width: 10, height: 12, isClue: true,
+        message: "Ce petit immeuble blanc apparaît sur la photo, mais ne figure sur aucun plan cadastral de la ville." },
+      { id: "panneau_allianz", x: 60, y: 38, width: 12, height: 10, isClue: true,
+        message: "Le logo de cette tour change légèrement de forme si vous regardez ailleurs puis revenez dessus." },
+      { id: "ciel", x: 50, y: 10, width: 20, height: 10, isClue: false,
+        message: "Un ciel dégagé, baigné de lumière dorée. Rien de particulier." }
     ]
   },
   {
@@ -32,12 +32,12 @@ const scenes = [
     title: "L'Appartement",
     background: "img/appartement.jpg",
     hotspots: [
-      { id: "photo", x: 30, y: 40, width: 14, height: 14, isClue: true,
-        message: "Sur cette photo de famille, vous reconnaissez votre visage, mais vous n'avez aucun souvenir d'avoir été photographié ici." },
-      { id: "livre", x: 65, y: 70, width: 10, height: 10, isClue: false,
-        message: "Un livre ouvert sur une table basse. Rien de particulier." },
-      { id: "miroir", x: 50, y: 20, width: 15, height: 25, isClue: true,
-        message: "Dans le miroir, votre reflet cligne des yeux une fraction de seconde après vous." }
+      { id: "lampe", x: 68, y: 35, width: 14, height: 20, isClue: true,
+        message: "Cette lampe reste allumée alors que vous êtes certain de ne jamais l'avoir branchée." },
+      { id: "tiroir", x: 70, y: 70, width: 14, height: 12, isClue: true,
+        message: "Ce tiroir entrouvert ne s'ouvre ni ne se ferme jamais, quel que soit le nombre de fois où vous cliquez dessus." },
+      { id: "coussin", x: 15, y: 65, width: 15, height: 15, isClue: false,
+        message: "Des coussins décoratifs sur le lit. Rien d'anormal ici." }
     ]
   }
 ];
