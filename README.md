@@ -14,3 +14,6 @@ Ouvrir ensuite http://localhost:8000
 - js/scenes.js : données des scènes et anomalies
 - js/game.js : logique du jeu
 - EXPLICATIONS.md / EXPLICATIONS.pdf : document explicatif des incohérences (à consulter après évaluation)
+
+## Lien de déploiement
+https://simulation-exe.vercel.app/
