@@ -16,8 +16,10 @@ document.getElementById("start-btn").addEventListener("click", () => {
 document.getElementById("next-btn").addEventListener("click", nextScene);
 
 function loadScene(index) {
-  const scene = scenes[index];
-  sceneEl.innerHTML = "";
+  sceneEl.classList.add("fade-out");
+  setTimeout(() => {
+    const scene = scenes[index];
+    sceneEl.innerHTML = "";
   sceneEl.style.backgroundImage = `url(${scene.background})`;
   sceneTitleEl.textContent = scene.title;
 
@@ -32,7 +34,9 @@ function loadScene(index) {
     sceneEl.appendChild(div);
   });
 
-  updateCounter();
+    updateCounter();
+    sceneEl.classList.remove("fade-out");
+  }, 400);
 }
 
 function handleClick(hotspot) {
