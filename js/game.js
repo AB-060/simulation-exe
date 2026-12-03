@@ -21,6 +21,9 @@ document.getElementById("start-btn").addEventListener("click", () => {
   // Sécurité : si l'index de scène sauvegardé dépasse le nombre de scènes, on repart de zéro
   if (currentSceneIndex >= scenes.length) currentSceneIndex = 0;
   loadScene(currentSceneIndex);
+  if (cluesFound.length > 0) {
+    showMessage(`Reprise de partie : ${cluesFound.length} indice(s) déjà trouvé(s).`);
+  }
 });
 
 document.getElementById("next-btn").addEventListener("click", nextScene);
