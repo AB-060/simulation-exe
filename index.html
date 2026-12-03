@@ -14,7 +14,7 @@
   <div id="boot-screen">
     <h1>SIMULATION<br>.exe</h1>
     <p>Chargement de la réalité en cours...</p>
-    <button id="start-btn" class="pixel-btn">DÉMARRER</button>
+    <button id="start-btn" class="pixel-btn" aria-label="Démarrer la simulation">DÉMARRER</button>
   </div>
 
   <div id="game-container" class="hidden">
@@ -22,14 +22,14 @@
       <span id="scene-title">Scène 1</span>
       <span id="timer">⏱ 00:00</span>
       <span id="clue-counter">Indices : 0 / 0</span>
-      <button id="hint-btn" class="pixel-btn">INDICE</button>
-      <button id="next-btn" class="pixel-btn">SUIVANT</button>
+      <button id="hint-btn" class="pixel-btn" aria-label="Obtenir un indice">INDICE</button>
+      <button id="next-btn" class="pixel-btn" aria-label="Passer à la scène suivante">SUIVANT</button>
     </header>
     <div id="progress-bar-container">
       <div id="progress-bar"></div>
     </div>
 
-    <div id="scene" class="scene"></div>
+    <div id="scene" class="scene" role="img" aria-label="Scène interactive à explorer"></div>
 
     <div id="message-box" class="hidden"></div>
   </div>
