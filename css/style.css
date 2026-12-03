@@ -1,8 +1,20 @@
+:root {
+  --bg: #0a0a12;
+  --panel: #14142b;
+  --accent: #39ff14;
+  --accent2: #ff2975;
+  --accent3: #00d9ff;
+  --text: #e8e8f0;
+}
+
+* { box-sizing: border-box; }
+
 body {
   margin: 0;
-  font-family: 'Courier New', monospace;
-  background: #0a0a0a;
-  color: #eee;
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  background: var(--bg);
+  color: var(--text);
+  image-rendering: pixelated;
 }
 
 .hidden { display: none !important; }
@@ -14,16 +26,48 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
+  gap: 20px;
+  padding: 20px;
+  background:
+    repeating-linear-gradient(0deg, rgba(57,255,20,0.03) 0px, rgba(57,255,20,0.03) 2px, transparent 2px, transparent 4px);
 }
 
-#boot-screen button, .hud button {
-  margin-top: 20px;
-  padding: 10px 20px;
-  background: #0f0;
-  border: none;
-  cursor: pointer;
-  font-family: 'Courier New', monospace;
+#boot-screen h1, #end-screen h1 {
+  font-size: 1.4rem;
+  color: var(--accent);
+  text-shadow: 3px 3px 0 var(--accent2);
+  line-height: 1.8;
 }
+
+#boot-screen p, #end-screen p {
+  font-size: 0.7rem;
+  color: var(--accent3);
+  max-width: 500px;
+}
+
+.pixel-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.7rem;
+  padding: 14px 24px;
+  background: var(--accent);
+  color: #000;
+  border: none;
+  box-shadow:
+    4px 0 0 0 #000,
+    -4px 0 0 0 #000,
+    0 4px 0 0 #000,
+    0 -4px 0 0 #000,
+    4px 4px 0 0 #000,
+    -4px -4px 0 0 #000,
+    4px -4px 0 0 #000,
+    -4px 4px 0 0 #000;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+.pixel-btn:hover { transform: translate(-2px, -2px); }
+.pixel-btn:active { transform: translate(2px, 2px); }
+
+#start-btn, #restart-btn { margin-top: 10px; }
 
 .scene {
   position: relative;
@@ -31,21 +75,45 @@ body {
   height: 80vh;
   background-size: cover;
   background-position: center;
+  transition: opacity 0.4s ease;
+  filter: contrast(1.05) saturate(1.1);
 }
+.scene.fade-out { opacity: 0; }
 
 .hotspot {
   position: absolute;
   cursor: pointer;
-  /* border: 1px dashed red; */
+}
+.hotspot:hover {
+  outline: 2px dashed var(--accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 12px rgba(57,255,20,0.4);
 }
 
 .hud {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 20px;
-  background: #111;
-  border-bottom: 1px solid #333;
+  padding: 14px 20px;
+  background: var(--panel);
+  border-bottom: 3px solid var(--accent);
+  font-size: 0.65rem;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.hud span { color: var(--accent3); }
+
+#progress-bar-container {
+  width: 100%;
+  height: 10px;
+  background: #000;
+  border-bottom: 2px solid var(--accent);
+}
+#progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent3));
+  transition: width 0.3s ease;
 }
 
 #message-box {
@@ -53,50 +121,23 @@ body {
   bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
-  background: #111;
-  border: 1px solid #0f0;
-  color: #0f0;
-  padding: 15px 25px;
-  max-width: 80%;
+  background: #000;
+  border: 3px solid var(--accent);
+  color: var(--accent);
+  padding: 16px 20px;
+  max-width: 85%;
   text-align: center;
+  font-size: 0.65rem;
+  line-height: 1.6;
+  box-shadow: 6px 6px 0 rgba(0,0,0,0.6);
 }
 
-/* Effet glitch CRT sur toute l'interface */
-body::before {
-  content: "";
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: repeating-linear-gradient(
-    0deg,
-    rgba(0,0,0,0.08),
-    rgba(0,0,0,0.08) 1px,
-    transparent 1px,
-    transparent 2px
-  );
-  pointer-events: none;
-  z-index: 999;
+#hint-btn {
+  background: var(--accent2);
 }
 
-@keyframes flicker-screen {
-  0%, 95%, 100% { opacity: 1; }
-  96% { opacity: 0.92; }
-  97% { opacity: 1; }
-}
-.scene {
-  animation: flicker-screen 8s infinite;
-}
-
-/* Transition fondu entre scènes */
-.scene {
-  transition: opacity 0.4s ease;
-}
-.scene.fade-out {
-  opacity: 0;
-}
-
-/* Léger indice visuel au survol, sans révéler la nature de l'élément */
-.hotspot:hover {
-  outline: 1px solid rgba(0, 255, 0, 0.15);
-  cursor: help;
+@media (max-width: 600px) {
+  .hud { font-size: 0.5rem; padding: 10px; }
+  #boot-screen h1, #end-screen h1 { font-size: 1rem; }
+  .pixel-btn { font-size: 0.55rem; padding: 10px 16px; }
 }
