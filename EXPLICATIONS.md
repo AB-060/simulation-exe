@@ -43,3 +43,9 @@ la nature de l'univers qu'il vient d'explorer.
 - Sauvegarde automatique de la progression (localStorage)
 - Bouton "Recommencer" sur l'écran de fin
 - Design pixel art rétro (police Press Start 2P, bordures pixelisées, palette néon)
+
+## Accessibilité et robustesse
+- Attributs ARIA sur les éléments interactifs principaux
+- Fallback visuel en cas d'échec de chargement d'une image
+- Système de meilleur score encourageant à rejouer (rejouabilité)
+- Feedback sonore synthétisé (sans fichier audio externe, donc aucune dépendance de poids)
