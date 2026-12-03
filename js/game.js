@@ -78,3 +78,32 @@ function nextScene() {
     showMessage("Vous êtes déjà à la dernière scène.");
   }
 }
+
+// Easter egg : cliquer 5 fois sur le titre de la scène
+let titleClicks = 0;
+let titleTimer;
+sceneTitleEl.addEventListener("click", () => {
+  titleClicks++;
+  clearTimeout(titleTimer);
+  titleTimer = setTimeout(() => titleClicks = 0, 1500);
+
+  if (titleClicks === 5) {
+    const glitch = document.createElement("div");
+    glitch.style.position = "fixed";
+    glitch.style.top = 0;
+    glitch.style.left = 0;
+    glitch.style.width = "100%";
+    glitch.style.height = "100%";
+    glitch.style.background = "#000";
+    glitch.style.color = "#0f0";
+    glitch.style.fontFamily = "monospace";
+    glitch.style.display = "flex";
+    glitch.style.alignItems = "center";
+    glitch.style.justifyContent = "center";
+    glitch.style.zIndex = "9999";
+    glitch.textContent = "ERREUR_SIMULATION_0x4A... recalibrage en cours";
+    document.body.appendChild(glitch);
+    setTimeout(() => glitch.remove(), 2000);
+    titleClicks = 0;
+  }
+});
