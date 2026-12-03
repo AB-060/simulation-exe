@@ -18,6 +18,8 @@ document.getElementById("start-btn").addEventListener("click", () => {
   document.getElementById("game-container").classList.remove("hidden");
   startTime = Date.now();
   timerInterval = setInterval(updateTimer, 1000);
+  // Sécurité : si l'index de scène sauvegardé dépasse le nombre de scènes, on repart de zéro
+  if (currentSceneIndex >= scenes.length) currentSceneIndex = 0;
   loadScene(currentSceneIndex);
 });
 
