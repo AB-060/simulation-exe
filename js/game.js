@@ -6,6 +6,7 @@ const sceneTitleEl = document.getElementById("scene-title");
 const clueCounterEl = document.getElementById("clue-counter");
 const messageBox = document.getElementById("message-box");
 
+loadProgress();
 document.getElementById("start-btn").addEventListener("click", () => {
   document.getElementById("boot-screen").classList.add("hidden");
   document.getElementById("game-container").classList.remove("hidden");
@@ -38,6 +39,7 @@ function handleClick(hotspot) {
   if (hotspot.isClue) {
     if (!cluesFound.includes(hotspot.id)) {
       cluesFound.push(hotspot.id);
+      saveProgress();
       showMessage("✅ ANOMALIE DÉTECTÉE : " + hotspot.message);
       updateCounter();
       checkEnd();
@@ -73,6 +75,7 @@ function checkEnd() {
 function nextScene() {
   if (currentSceneIndex < scenes.length - 1) {
     currentSceneIndex++;
+    saveProgress();
     loadScene(currentSceneIndex);
   } else {
     showMessage("Vous êtes déjà à la dernière scène.");
@@ -107,3 +110,16 @@ sceneTitleEl.addEventListener("click", () => {
     titleClicks = 0;
   }
 });
+
+// Sauvegarde de la progression
+function saveProgress() {
+  localStorage.setItem("simulationExe_cluesFound", JSON.stringify(cluesFound));
+  localStorage.setItem("simulationExe_sceneIndex", currentSceneIndex);
+}
+
+function loadProgress() {
+  const savedClues = localStorage.getItem("simulationExe_cluesFound");
+  const savedScene = localStorage.getItem("simulationExe_sceneIndex");
+  if (savedClues) cluesFound = JSON.parse(savedClues);
+  if (savedScene) currentSceneIndex = parseInt(savedScene, 10);
+}
