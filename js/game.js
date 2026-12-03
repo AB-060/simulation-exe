@@ -30,6 +30,7 @@ function loadScene(index) {
     const scene = scenes[index];
     sceneEl.innerHTML = "";
     sceneEl.style.backgroundImage = `url(${scene.background})`;
+    checkImageLoad(scene.background);
     sceneTitleEl.textContent = scene.title;
 
     scene.hotspots.forEach(hs => {
@@ -224,4 +225,14 @@ function playBlip(freq = 440, duration = 0.08) {
     gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
     osc.stop(audioCtx.currentTime + duration);
   } catch (e) { /* audio non disponible, on ignore silencieusement */ }
+}
+
+// Fallback si une image de scène ne charge pas
+function checkImageLoad(src) {
+  const img = new Image();
+  img.onerror = () => {
+    sceneEl.style.backgroundImage = "none";
+    sceneEl.style.background = "linear-gradient(135deg, #1a1a2e, #16213e)";
+  };
+  img.src = src;
 }
