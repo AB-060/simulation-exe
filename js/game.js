@@ -174,3 +174,25 @@ document.getElementById("restart-btn")?.addEventListener("click", () => {
   localStorage.clear();
   location.reload();
 });
+
+// Système de meilleur score (temps + indices utilisés)
+function saveBestScore(elapsedSeconds, hints) {
+  const current = localStorage.getItem("simulationExe_bestScore");
+  const newScore = { time: elapsedSeconds, hints: hints };
+  if (!current) {
+    localStorage.setItem("simulationExe_bestScore", JSON.stringify(newScore));
+    return newScore;
+  }
+  const best = JSON.parse(current);
+  const isBetter = (hints < best.hints) || (hints === best.hints && elapsedSeconds < best.time);
+  if (isBetter) {
+    localStorage.setItem("simulationExe_bestScore", JSON.stringify(newScore));
+    return newScore;
+  }
+  return best;
+}
+
+function getBestScore() {
+  const current = localStorage.getItem("simulationExe_bestScore");
+  return current ? JSON.parse(current) : null;
+}
