@@ -304,3 +304,11 @@ if (ingameResetBtn) {
     }
   });
 }
+
+// Raccourci clavier pour réinitialiser rapidement (utile en test/démo)
+document.addEventListener("keydown", (e) => {
+  if (e.key === "r" && e.ctrlKey && e.shiftKey) {
+    localStorage.clear();
+    location.reload();
+  }
+});
