@@ -2,51 +2,267 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>SIMULATION.exe</title>
-  <meta name="description" content="Un jeu d'enquête où vous devez repérer les bugs d'une réalité simulée. Défi Nuit de l'Info 2026.">
+  <meta name="description" content="Jeu d'enquête : inspectez trois lieux, repérez les incohérences et découvrez la vérité sur votre réalité. Défi « Bug dans la matrice » — Nuit de l'Info 2026.">
+  <meta name="theme-color" content="#05080a">
   <meta property="og:title" content="SIMULATION.exe">
-  <meta property="og:description" content="Repérez les failles de la matrice dans ce jeu d'enquête rétro.">
+  <meta property="og:description" content="Trois lieux. Dix failles. Une seule journée qui se répète.">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div id="boot-screen">
-    <h1>SIMULATION<br>.exe</h1>
-    <p>Chargement de la réalité en cours...</p>
-    <button id="start-btn" class="pixel-btn" aria-label="Démarrer la simulation">DÉMARRER</button>
-    <p id="save-status" style="font-size: 0.5rem; color: #666; margin-top: 10px;"></p>
-    <button id="reset-btn" class="pixel-btn" style="background: #333; color: #fff; font-size: 0.5rem; padding: 8px 14px;" aria-label="Réinitialiser la progression">RÉINITIALISER LA PROGRESSION</button>
-  </div>
+  <a class="skip-link" href="#stage">Aller à la scène</a>
+  <div class="crt" aria-hidden="true"></div>
 
-  <div id="game-container" class="hidden">
+  <!-- ============ ÉCRAN D'ACCUEIL ============ -->
+  <main id="boot-screen" class="screen" aria-labelledby="boot-title">
+    <div class="boot-inner">
+      <p class="eyebrow">ORBIS — Cabinet d'expertise des anomalies</p>
+      <h1 id="boot-title" class="logo" data-text="SIMULATION.exe">SIMULATION<span>.exe</span></h1>
+      <div id="boot-terminal" class="terminal" aria-live="polite"></div>
+      <div class="boot-actions">
+        <button id="start-btn" class="btn btn-primary" type="button">Commencer l'inspection</button>
+        <button id="continue-btn" class="btn btn-ghost hidden" type="button">Reprendre</button>
+      </div>
+      <p id="save-status" class="save-status"></p>
+      <div class="boot-footer">
+        <button id="reset-btn" class="link-btn" type="button">Effacer la progression</button>
+        <button class="link-btn" type="button" data-open="settings-dialog">Réglages</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ JEU ============ -->
+  <div id="game-container" class="screen hidden">
     <header class="hud">
-      <span id="scene-title">Scène 1</span>
-      <span id="timer">⏱ 00:00</span>
-      <span id="clue-counter">Indices : 0 / 0</span>
-      <button id="hint-btn" class="pixel-btn" aria-label="Obtenir un indice">INDICE</button>
-      <button id="next-btn" class="pixel-btn" aria-label="Passer à la scène suivante">SUIVANT</button>
-      <button id="ingame-reset-btn" class="pixel-btn" style="background:#333;color:#fff;font-size:0.5rem;" aria-label="Recommencer la partie">↺</button>
+      <div class="hud-left">
+        <button id="menu-btn" class="icon-btn" type="button" aria-label="Retour au menu" title="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="hud-title">
+          <span id="scene-title" class="scene-title" tabindex="0" role="button" aria-label="Titre de la scène">Le Bureau</span>
+          <span id="scene-sub" class="scene-sub"></span>
+        </div>
+      </div>
+      <nav class="scene-nav" aria-label="Lieux à inspecter">
+        <ol id="scene-tabs"></ol>
+      </nav>
+      <div class="hud-right">
+        <div class="hud-stat" title="Date du monde">
+          <span class="hud-k">Date</span><span class="hud-v">03.12.2026</span>
+        </div>
+        <div class="hud-stat" title="Temps d'enquête">
+          <span class="hud-k">Temps</span><span id="timer" class="hud-v">00:00</span>
+        </div>
+        <div class="hud-stat" title="Anomalies confirmées">
+          <span class="hud-k">Anomalies</span><span id="clue-counter" class="hud-v">0/10</span>
+        </div>
+      </div>
+      <div id="progress-bar-container" aria-hidden="true"><div id="progress-bar"></div></div>
     </header>
-    <div id="progress-bar-container">
-      <div id="progress-bar"></div>
+
+    <div class="play-area">
+      <p id="scene-briefing" class="briefing"></p>
+      <div class="stage-wrap" id="stage-wrap">
+        <div id="stage" class="stage" tabindex="-1" aria-label="Scène à inspecter. Utilisez Tab pour parcourir les objets.">
+          <img id="stage-img" alt="" draggable="false">
+          <div id="overlays" class="overlays" aria-hidden="true"></div>
+          <div id="hotspots" class="hotspots"></div>
+          <div id="transition" class="transition" aria-hidden="true"></div>
+        </div>
+      </div>
+      <p class="mobile-tip">Glissez horizontalement pour explorer la scène.</p>
     </div>
 
-    <div id="scene" class="scene" role="img" aria-label="Scène interactive à explorer"></div>
+    <nav class="actionbar" aria-label="Actions">
+      <button id="scan-btn" class="act" type="button" aria-keyshortcuts="S">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3M3 12h18"/></svg>
+        <span>Scanner</span><kbd>S</kbd>
+      </button>
+      <button id="hint-btn" class="act" type="button" aria-keyshortcuts="H">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg>
+        <span>Indice</span><kbd>H</kbd>
+      </button>
+      <button id="notebook-btn" class="act" type="button" aria-keyshortcuts="N">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2zM9 7h6M9 11h6"/></svg>
+        <span>Carnet</span><kbd>N</kbd><b id="notebook-badge" class="badge hidden">0</b>
+      </button>
+      <button id="report-btn" class="act act-report" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>
+        <span>Rapport final</span>
+      </button>
+      <button class="act act-icon" type="button" data-open="settings-dialog" aria-label="Réglages">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </nav>
 
-    <div id="message-box" class="hidden"></div>
+    <!-- Panneau d'inspection -->
+    <aside id="inspect" class="panel inspect hidden" role="dialog" aria-modal="false" aria-labelledby="inspect-title">
+      <header class="panel-head">
+        <div>
+          <p class="eyebrow">Inspection</p>
+          <h2 id="inspect-title"></h2>
+        </div>
+        <button class="icon-btn" type="button" data-close="inspect" aria-label="Fermer l'inspection">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+      <div class="panel-body">
+        <p id="inspect-desc" class="inspect-desc"></p>
+        <div id="inspect-doc" class="inspect-doc"></div>
+        <div id="inspect-status"></div>
+        <div id="inspect-actions" class="inspect-actions"></div>
+        <form id="hypo-form" class="hypo hidden">
+          <fieldset>
+            <legend>Qu'est-ce qui cloche, précisément ?</legend>
+            <div id="hypo-list"></div>
+          </fieldset>
+          <div class="hypo-actions">
+            <button type="submit" class="btn btn-primary btn-sm">Consigner au carnet</button>
+            <button type="button" id="hypo-cancel" class="btn btn-ghost btn-sm">Annuler</button>
+          </div>
+        </form>
+      </div>
+    </aside>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
   </div>
 
-  <div id="end-screen" class="hidden">
-    <h1>SIMULATION<br>DÉSTABILISÉE</h1>
-    <p id="final-time">Vous avez percé les failles de la matrice.</p>
-    <p id="best-score" style="color: #ff2975; font-size: 0.6rem;"></p>
-    <button id="restart-btn" class="pixel-btn">RECOMMENCER</button>
-  </div>
+  <!-- ============ CARNET ============ -->
+  <dialog id="notebook" class="dialog notebook" aria-labelledby="nb-title">
+    <header class="panel-head">
+      <div>
+        <p class="eyebrow">Carnet d'enquête</p>
+        <h2 id="nb-title">Itération <span class="it-num">47</span></h2>
+      </div>
+      <button class="icon-btn" type="button" data-close-dialog aria-label="Fermer le carnet">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="tabs" role="tablist" aria-label="Sections du carnet">
+      <button role="tab" id="tab-evidence" aria-controls="nb-evidence" aria-selected="true" type="button">Preuves</button>
+      <button role="tab" id="tab-docs" aria-controls="nb-docs" aria-selected="false" type="button" tabindex="-1">Documents</button>
+      <button role="tab" id="tab-mission" aria-controls="nb-mission" aria-selected="false" type="button" tabindex="-1">Mission</button>
+    </div>
+    <div class="panel-body">
+      <section id="nb-evidence" role="tabpanel" aria-labelledby="tab-evidence"></section>
+      <section id="nb-docs" role="tabpanel" aria-labelledby="tab-docs" hidden></section>
+      <section id="nb-mission" role="tabpanel" aria-labelledby="tab-mission" hidden></section>
+    </div>
+  </dialog>
+
+  <!-- ============ RAPPORT FINAL ============ -->
+  <dialog id="report" class="dialog report" aria-labelledby="report-title">
+    <header class="panel-head">
+      <div>
+        <p class="eyebrow">Rapport d'inspection — confidentiel</p>
+        <h2 id="report-title">Reliez vos preuves</h2>
+      </div>
+      <button class="icon-btn" type="button" data-close-dialog aria-label="Fermer le rapport">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <form id="report-form" class="panel-body"></form>
+  </dialog>
+
+  <!-- ============ RÉGLAGES ============ -->
+  <dialog id="settings-dialog" class="dialog small" aria-labelledby="settings-title">
+    <header class="panel-head">
+      <h2 id="settings-title">Réglages</h2>
+      <button class="icon-btn" type="button" data-close-dialog aria-label="Fermer les réglages">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="panel-body settings">
+      <label class="switch"><input type="checkbox" id="opt-sound"><span>Effets sonores</span></label>
+      <label class="switch"><input type="checkbox" id="opt-motion"><span>Réduire les animations</span></label>
+      <p class="muted small">Les anomalies animées (horloge, oiseaux) restent actives : elles font partie de l'enquête. Seuls les effets décoratifs sont coupés.</p>
+      <h3>Raccourcis clavier</h3>
+      <ul class="keys">
+        <li><kbd>Tab</kbd> parcourir les objets</li>
+        <li><kbd>Entrée</kbd> examiner</li>
+        <li><kbd>S</kbd> scanner la scène</li>
+        <li><kbd>H</kbd> indice</li>
+        <li><kbd>N</kbd> carnet</li>
+        <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> changer de lieu</li>
+        <li><kbd>Échap</kbd> fermer</li>
+      </ul>
+      <button class="btn btn-ghost btn-sm" type="button" id="help-open">Revoir la procédure</button>
+      <button id="ingame-reset-btn" class="btn btn-danger btn-sm" type="button">Recommencer l'enquête…</button>
+    </div>
+  </dialog>
+
+  <!-- ============ AIDE ============ -->
+  <dialog id="help-dialog" class="dialog small" aria-labelledby="help-title">
+    <header class="panel-head">
+      <div>
+        <p class="eyebrow">Procédure ORBIS</p>
+        <h2 id="help-title">Comment enquêter</h2>
+      </div>
+      <button class="icon-btn" type="button" data-close-dialog aria-label="Fermer l'aide">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="panel-body">
+      <ol class="steps">
+        <li><b>Observez.</b> Certaines incohérences se voient, d'autres demandent du temps, une lecture ou une interaction.</li>
+        <li><b>Examinez.</b> Cliquez sur un objet, ou passez-y avec <kbd>Tab</kbd>. <kbd>S</kbd> révèle brièvement tous les objets examinables, normaux ou non.</li>
+        <li><b>Signalez et expliquez.</b> Une anomalie n'est consignée que si vous choisissez la bonne explication. Les erreurs sont comptées.</li>
+        <li><b>Concluez.</b> Quand votre dossier est assez solide, le rapport final s'ouvre : reliez vos preuves.</li>
+      </ol>
+      <p class="muted small">Bloqué·e ? <kbd>H</kbd> donne un indice progressif : d'abord le thème, puis la zone, puis quoi observer.</p>
+      <div class="confirm-actions"><button class="btn btn-primary" type="button" data-close-dialog>Commencer</button></div>
+    </div>
+  </dialog>
+
+  <!-- ============ CONFIRMATION ============ -->
+  <dialog id="confirm-dialog" class="dialog small" aria-labelledby="confirm-title">
+    <div class="panel-body">
+      <h2 id="confirm-title">Effacer la progression ?</h2>
+      <p id="confirm-text">Toutes les preuves, le temps et les indices de cette enquête seront perdus. Vos réglages et votre meilleur score sont conservés.</p>
+      <div class="confirm-actions">
+        <button id="confirm-no" class="btn btn-ghost" type="button">Annuler</button>
+        <button id="confirm-yes" class="btn btn-danger" type="button">Effacer</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ RÉVÉLATION + FIN ============ -->
+  <section id="reveal-screen" class="screen hidden" aria-live="polite">
+    <div id="reveal-text" class="terminal reveal"></div>
+    <button id="reveal-continue" class="btn btn-primary hidden" type="button">Voir le bilan</button>
+  </section>
+
+  <main id="end-screen" class="screen hidden" aria-labelledby="end-title">
+    <div class="end-inner">
+      <p class="eyebrow">Fin de l'itération <span class="it-num">47</span></p>
+      <h1 id="end-title" class="logo small" data-text="BOUCLE ROMPUE">BOUCLE <span>ROMPUE</span></h1>
+      <p id="end-verdict" class="verdict"></p>
+      <dl class="stats">
+        <div><dt>Anomalies</dt><dd id="st-found"></dd></div>
+        <div><dt>Temps</dt><dd id="st-time"></dd></div>
+        <div><dt>Indices</dt><dd id="st-hints"></dd></div>
+        <div><dt>Fausses alertes</dt><dd id="st-wrong"></dd></div>
+      </dl>
+      <p id="best-score" class="muted"></p>
+      <h2 class="h-sec">Anomalies de cette itération</h2>
+      <ul id="end-list" class="end-list"></ul>
+      <form id="legacy-form" class="legacy">
+        <label for="legacy-input">Laissez un message à votre prochaine itération</label>
+        <div class="legacy-row">
+          <input id="legacy-input" maxlength="120" autocomplete="off" placeholder="Ex. : Regarde le ciel. Il ment.">
+          <button class="btn btn-ghost btn-sm" type="submit">Envoyer vers demain</button>
+        </div>
+        <p id="legacy-status" class="muted small" role="status"></p>
+      </form>
+      <button id="restart-btn" class="btn btn-primary" type="button">Relancer la boucle</button>
+    </div>
+  </main>
 
   <script src="js/scenes.js"></script>
   <script src="js/game.js"></script>
